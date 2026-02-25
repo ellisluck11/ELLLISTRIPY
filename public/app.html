@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#000005" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ELLisTripOnMe" />
+  <link rel="apple-touch-icon" href="/icon-512.png" />
+  <title>ELLisTripOnMe</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+
+<!-- ── Top Nav ─────────────────────────────────────────────────────────── -->
+<nav class="app-nav">
+  <div class="app-nav__logo">ELLisTripOnMe</div>
+  <div class="app-nav__actions">
+    <a href="/index.html" class="btn btn--ghost btn--sm">📡 Live</a>
+  </div>
+</nav>
+
+<!-- ── Cyber Hero (Billboard · Maze · Logo) ────────────────────────────── -->
+<div class="cyber-hero">
+
+  <!-- Billboard of live-feed tiles -->
+  <div class="billboard" id="billboard"></div>
+
+  <!-- Neon veins from billboard to floor -->
+  <svg class="neon-veins" viewBox="0 0 400 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M200 210 Q120 290 60 390" stroke="rgba(0,255,136,0.28)" stroke-width="1.5" fill="none">
+      <animate attributeName="stroke-opacity" values="0.12;0.45;0.12" dur="3.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M200 210 Q280 290 340 390" stroke="rgba(68,153,255,0.28)" stroke-width="1.5" fill="none">
+      <animate attributeName="stroke-opacity" values="0.15;0.5;0.15" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M200 210 L200 390" stroke="rgba(0,255,136,0.18)" stroke-width="1" fill="none">
+      <animate attributeName="stroke-opacity" values="0.08;0.3;0.08" dur="2.6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M200 210 Q150 260 100 320" stroke="rgba(255,0,204,0.2)" stroke-width="1" fill="none">
+      <animate attributeName="stroke-opacity" values="0.05;0.25;0.05" dur="5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M200 210 Q250 260 300 320" stroke="rgba(255,170,0,0.15)" stroke-width="1" fill="none">
+      <animate attributeName="stroke-opacity" values="0.05;0.2;0.05" dur="3.8s" repeatCount="indefinite"/>
+    </path>
+  </svg>
+
+  <!-- Maze floor (CSS) -->
+  <div class="maze-floor"></div>
+
+  <!-- Floating logo sign -->
+  <h1 class="hero-logo">ELLisTripOnMe</h1>
+  <p class="hero-tagline">cyberpunk · live · ecosystem</p>
+</div>
+
+<!-- ── Install Banner ──────────────────────────────────────────────────── -->
+<div id="install-banner" style="display:none;margin:12px 14px 0;background:linear-gradient(135deg,#050510,#0a0a20);border:1px solid rgba(0,255,136,0.3);border-radius:12px;padding:12px 14px;display:none;align-items:center;gap:12px;">
+  <span style="font-size:1.6rem;">📲</span>
+  <div style="flex:1;">
+    <div style="font-family:'Orbitron',sans-serif;font-size:0.62rem;letter-spacing:1.5px;color:var(--emerald);margin-bottom:2px;">INSTALL APP</div>
+    <div style="font-size:0.78rem;color:var(--text-dim);">Add to your home screen for the full native experience</div>
+  </div>
+  <button id="btn-install" style="background:var(--emerald);color:#000;font-family:'Orbitron',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:1px;padding:8px 14px;border-radius:8px;border:none;cursor:pointer;white-space:nowrap;">Install</button>
+  <button id="btn-dismiss-install" style="background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:0 4px;">✕</button>
+</div>
+
+<!-- ── Universe Branch Grid ────────────────────────────────────────────── -->
+<div class="branches-section">
+  <h2>▸ Universe</h2>
+  <div class="branches-grid">
+
+    <a href="/community.html" class="branch-tile"
+       style="--b-color:var(--emerald);--b-border:rgba(0,255,136,0.22);--b-glow:var(--em-glow2)">
+      <span class="branch-tile__icon">🌐</span>
+      <div class="branch-tile__name">ELLISTRIPONWE</div>
+      <div class="branch-tile__desc">Community</div>
+    </a>
+
+    <a href="/past-lives.html" class="branch-tile"
+       style="--b-color:var(--co-lt);--b-border:rgba(68,153,255,0.22);--b-glow:var(--co-glow2)">
+      <span class="branch-tile__icon">🕰️</span>
+      <div class="branch-tile__name">ELLISTRIPONUS</div>
+      <div class="branch-tile__desc">Past Lives</div>
+    </a>
+
+    <a href="/shop.html" class="branch-tile"
+       style="--b-color:var(--amber);--b-border:rgba(255,170,0,0.22);--b-glow:rgba(255,170,0,0.10)">
+      <span class="branch-tile__icon">🛒</span>
+      <div class="branch-tile__name">ELLISTRIPONSHOP</div>
+      <div class="branch-tile__desc">Shopping</div>
+    </a>
+
+    <a href="/ads.html" class="branch-tile"
+       style="--b-color:var(--magenta);--b-border:rgba(255,0,204,0.22);--b-glow:rgba(255,0,204,0.08)">
+      <span class="branch-tile__icon">📢</span>
+      <div class="branch-tile__name">ELLISTRIPONADS</div>
+      <div class="branch-tile__desc">Advertising</div>
+    </a>
+
+    <a href="/pay.html" class="branch-tile"
+       style="--b-color:var(--emerald);--b-border:rgba(0,255,136,0.22);--b-glow:var(--em-glow2)">
+      <span class="branch-tile__icon">💳</span>
+      <div class="branch-tile__name">ELLISTRIPONPAY</div>
+      <div class="branch-tile__desc">Profile &amp; Wallet</div>
+    </a>
+
+    <a href="/ai.html" class="branch-tile"
+       style="--b-color:var(--co-lt);--b-border:rgba(68,153,255,0.22);--b-glow:var(--co-glow2)">
+      <span class="branch-tile__icon">🎵</span>
+      <div class="branch-tile__name">ELLISTRIPONAI</div>
+      <div class="branch-tile__desc">Music AI</div>
+    </a>
+
+    <a href="/tech.html" class="branch-tile"
+       style="--b-color:var(--amber);--b-border:rgba(255,170,0,0.22);--b-glow:rgba(255,170,0,0.10)">
+      <span class="branch-tile__icon">💻</span>
+      <div class="branch-tile__name">ELLISTRIPONTECH</div>
+      <div class="branch-tile__desc">Silicon Valley</div>
+    </a>
+
+  </div>
+</div>
+
+<div class="spacer"></div>
+
+<!-- ── Live Streams Row ─────────────────────────────────────────────────── -->
+<div class="section">
+  <div class="section__header">
+    <span class="section__title">🔴 Live Now</span>
+    <a href="/index.html" class="section__link">See All →</a>
+  </div>
+  <div class="stream-row" id="stream-row">
+    <div style="color:var(--muted);font-size:0.72rem;font-family:'Orbitron',sans-serif;letter-spacing:1px;padding:20px 4px;">
+      Loading…
+    </div>
+  </div>
+</div>
+
+<div class="spacer"></div>
+
+<!-- ── Bottom Nav ──────────────────────────────────────────────────────── -->
+<nav class="bottom-nav">
+  <a href="/app.html" class="bottom-nav__item active">
+    <span class="icon">🏠</span><span>Home</span>
+  </a>
+  <a href="/index.html" class="bottom-nav__item">
+    <span class="icon">📡</span><span>Live</span>
+  </a>
+  <a href="/community.html" class="bottom-nav__item">
+    <span class="icon">🌐</span><span>We</span>
+  </a>
+  <a href="/ai.html" class="bottom-nav__item">
+    <span class="icon">🎵</span><span>AI</span>
+  </a>
+  <a href="/pay.html" class="bottom-nav__item">
+    <span class="icon">👤</span><span>Profile</span>
+  </a>
+</nav>
+
+<div id="toast-container"></div>
+
+<script>
+  /* ── Billboard tiles ─────────────────────────────────────────────────── */
+  const TILE_COLORS = [
+    '#001508','#000e1e','#0f0010','#1a0008','#001a12',
+    '#000a1a','#0a1a00','#1a0a00','#00141a','#0a000a',
+    '#001a1a','#1a1a00','#0a0014','#140014','#001408',
+  ];
+  const board = document.getElementById('billboard');
+  /* Use fewer tiles on small/touch devices to keep animation smooth */
+  const isMobile = window.matchMedia('(max-width: 479px)').matches ||
+                   ('ontouchstart' in window);
+  const TILE_COUNT = isMobile ? 20 : 40;
+  for (let i = 0; i < TILE_COUNT; i++) {
+    const t = document.createElement('div');
+    t.className = 'tile';
+    t.style.setProperty('--tile-color', TILE_COLORS[i % TILE_COLORS.length]);
+    t.style.setProperty('--tile-dur',   `${(1.8 + Math.random() * 4).toFixed(1)}s`);
+    t.style.setProperty('--tile-delay', `${(Math.random() * 3).toFixed(1)}s`);
+    board.appendChild(t);
+  }
+
+  /* ── Live streams ────────────────────────────────────────────────────── */
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  async function loadStreams() {
+    try {
+      const list = await fetch('/api/streams').then(r => r.json());
+      const row  = document.getElementById('stream-row');
+      if (!list.length) {
+        row.innerHTML = `<a href="/index.html" class="stream-mini" style="width:160px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:120px;color:var(--muted);font-size:0.7rem;font-family:'Orbitron',sans-serif;letter-spacing:1px;">
+          <span style="font-size:1.8rem;">📡</span>No streams live<br>Start one!
+        </a>`;
+        return;
+      }
+      row.innerHTML = '';
+      list.forEach(s => {
+        const a = document.createElement('a');
+        a.href = `/stream.html?id=${s.id}`;
+        a.className = 'stream-mini';
+        a.innerHTML = `
+          <div class="stream-mini__thumb">
+            <img src="${escHtml(s.thumbnail)}" alt="" loading="lazy" />
+            <span class="stream-mini__live">LIVE</span>
+          </div>
+          <div class="stream-mini__info">
+            <div class="stream-mini__title">${escHtml(s.title)}</div>
+            <div class="stream-mini__streamer">${escHtml(s.streamer)}</div>
+          </div>`;
+        row.appendChild(a);
+      });
+    } catch (_) {}
+  }
+
+  loadStreams();
+
+  /* ── PWA Install Prompt ─────────────────────────────────────────────── */
+  let deferredPrompt = null;
+  const banner = document.getElementById('install-banner');
+  const btnInstall = document.getElementById('btn-install');
+  const btnDismiss = document.getElementById('btn-dismiss-install');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    banner.style.display = 'flex';
+  });
+
+  btnInstall && btnInstall.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    banner.style.display = 'none';
+  });
+
+  btnDismiss && btnDismiss.addEventListener('click', () => {
+    banner.style.display = 'none';
+  });
+
+  // iOS "Add to Home Screen" hint (Safari doesn't fire beforeinstallprompt)
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isInStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (isIOS && !isInStandaloneMode) {
+    banner.style.display = 'flex';
+    if (btnInstall) {
+      btnInstall.textContent = 'How?';
+      btnInstall.addEventListener('click', () => {
+        alert('On iPhone/iPad:\n1. Tap the Share button (box with arrow) at the bottom of Safari\n2. Scroll down and tap "Add to Home Screen"\n3. Tap "Add" — done! 🚀');
+      }, { once: true });
+    }
+  }
+</script>
+<script>
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function(){});
+</script>
+</body>
+</html>

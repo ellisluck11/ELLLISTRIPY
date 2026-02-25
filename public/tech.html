@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#000005" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ELLisTripOnMe" />
+  <link rel="apple-touch-icon" href="/icon-512.png" />
+  <title>ELLISTRIPONTECH — Silicon Valley</title>
+  <link rel="stylesheet" href="/app.css" />
+  <style>
+    .innovation-card {
+      margin: 0 14px 12px;
+      background: linear-gradient(135deg, #050400 0%, #0f0a00 40%, #040412 100%);
+      border: 1px solid rgba(255,170,0,0.28);
+      border-radius: 16px;
+      padding: 20px 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 24px rgba(255,170,0,0.06);
+    }
+    .innovation-card::before {
+      content: '🚀';
+      position: absolute;
+      right: 16px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 3.5rem;
+      opacity: 0.12;
+    }
+    .innovation-card__label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 2.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .innovation-card__title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--amber);
+      text-shadow: 0 0 12px var(--ab-glow);
+      margin-bottom: 5px;
+    }
+    .innovation-card__desc {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .tag-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .news-container {
+      background: var(--fog2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      margin: 0 14px 14px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="app-nav">
+  <a href="/app.html" class="app-nav__back">← Home</a>
+  <div class="app-nav__logo">ELLisTripOnMe</div>
+  <span class="badge badge--amber">TECH</span>
+</nav>
+
+<div class="page">
+
+  <div class="page-header">
+    <div class="page-header__eyebrow">ELLISTRIPONTECH</div>
+    <h1 class="page-header__title">
+      <span style="background:linear-gradient(135deg,var(--amber),var(--co-lt));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 8px var(--ab-glow));">Silicon Valley</span>
+    </h1>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-box__val amber">142</span>
+      <div class="stat-box__label">Startups</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box__val amber">$2.1B</span>
+      <div class="stat-box__label">Raised</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box__val amber">38</span>
+      <div class="stat-box__label">Jobs Open</div>
+    </div>
+  </div>
+
+  <!-- Innovation spotlight -->
+  <div class="innovation-card">
+    <div class="innovation-card__label">INNOVATION SPOTLIGHT</div>
+    <div class="innovation-card__title">The Next Live Frontier</div>
+    <div class="innovation-card__desc">Real-time AI, decentralized streaming infrastructure, and live commerce — ELLISTRIPONME is building the rails for the next generation of human connection.</div>
+    <div class="tag-row">
+      <span class="badge badge--amber">AI</span>
+      <span class="badge badge--co">Web3</span>
+      <span class="badge badge--em">Live</span>
+      <span class="badge badge--mg">Commerce</span>
+    </div>
+  </div>
+
+  <!-- Tech News Feed -->
+  <div class="section">
+    <div class="section__header">
+      <span class="section__title">📰 Tech News</span>
+      <span class="section__link">RSS →</span>
+    </div>
+  </div>
+
+  <div class="news-container">
+    <div class="news-item">
+      <div class="news-item__badge">🤖</div>
+      <div class="news-item__info">
+        <div class="news-item__title">ELLISTRIPONAI Generates 1M Tracks in First Week</div>
+        <div class="news-item__meta">2h ago · AI &amp; Music</div>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-item__badge">💰</div>
+      <div class="news-item__info">
+        <div class="news-item__title">EC Coin Ecosystem Reaches $100M Market Cap</div>
+        <div class="news-item__meta">5h ago · Crypto</div>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-item__badge">🌐</div>
+      <div class="news-item__info">
+        <div class="news-item__title">Decentralized Streaming Protocol v2.0 Launches</div>
+        <div class="news-item__meta">8h ago · Web3</div>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-item__badge">📡</div>
+      <div class="news-item__info">
+        <div class="news-item__title">Real-Time 8K Stream Compression Breakthrough</div>
+        <div class="news-item__meta">1d ago · Infrastructure</div>
+      </div>
+    </div>
+    <div class="news-item">
+      <div class="news-item__badge">🛰️</div>
+      <div class="news-item__info">
+        <div class="news-item__title">ELLisTripOnMe Satellite CDN Goes Live</div>
+        <div class="news-item__meta">2d ago · Network</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Startup Showcase -->
+  <div class="section">
+    <div class="section__header">
+      <span class="section__title">🚀 Startup Showcase</span>
+      <span class="section__link">Submit →</span>
+    </div>
+  </div>
+
+  <div class="startup-card">
+    <div class="startup-card__logo">🌿</div>
+    <div class="startup-card__info">
+      <div class="startup-card__name">VoidForge</div>
+      <div class="startup-card__tagline">AI-powered stream moderation at scale</div>
+      <div class="startup-card__raise">Raised $4.2M Seed</div>
+    </div>
+    <span class="badge badge--em">New</span>
+  </div>
+
+  <div class="startup-card">
+    <div class="startup-card__logo">⚡</div>
+    <div class="startup-card__info">
+      <div class="startup-card__name">NeonPay</div>
+      <div class="startup-card__tagline">Instant EC coin payments for streamers</div>
+      <div class="startup-card__raise">Raised $12M Series A</div>
+    </div>
+    <span class="badge badge--co">Hot</span>
+  </div>
+
+  <div class="startup-card">
+    <div class="startup-card__logo">🎵</div>
+    <div class="startup-card__info">
+      <div class="startup-card__name">CyberBeats</div>
+      <div class="startup-card__tagline">AI music licensing for live streams</div>
+      <div class="startup-card__raise">Raised $2.8M Pre-Seed</div>
+    </div>
+    <span class="badge badge--amber">Trending</span>
+  </div>
+
+  <div class="startup-card">
+    <div class="startup-card__logo">🌐</div>
+    <div class="startup-card__info">
+      <div class="startup-card__name">MossNet</div>
+      <div class="startup-card__tagline">Peer-to-peer live stream CDN network</div>
+      <div class="startup-card__raise">Raised $18M Series B</div>
+    </div>
+  </div>
+
+  <!-- Job Board -->
+  <div class="section">
+    <div class="section__header">
+      <span class="section__title">💼 Open Roles</span>
+      <span class="section__link">Apply →</span>
+    </div>
+  </div>
+
+  <div class="cyber-card" style="margin-bottom:12px;">
+    <div class="flex-between" style="margin-bottom:6px;">
+      <span style="font-weight:600;font-size:0.9rem;">Senior AI Engineer</span>
+      <span class="badge badge--em">Remote</span>
+    </div>
+    <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:8px;">ELLISTRIPONAI · Full-time · $180K–$240K</div>
+    <div class="tag-row">
+      <span class="badge badge--co">Python</span>
+      <span class="badge badge--co">PyTorch</span>
+      <span class="badge badge--co">Audio ML</span>
+    </div>
+  </div>
+
+  <div class="cyber-card" style="margin-bottom:12px;">
+    <div class="flex-between" style="margin-bottom:6px;">
+      <span style="font-weight:600;font-size:0.9rem;">Frontend Engineer — Mobile</span>
+      <span class="badge badge--amber">Hybrid</span>
+    </div>
+    <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:8px;">ELLISTRIPONTECH · Full-time · $140K–$180K</div>
+    <div class="tag-row">
+      <span class="badge badge--amber">React Native</span>
+      <span class="badge badge--amber">TypeScript</span>
+    </div>
+  </div>
+
+  <div class="cyber-card">
+    <div class="flex-between" style="margin-bottom:6px;">
+      <span style="font-weight:600;font-size:0.9rem;">Stream Infrastructure Lead</span>
+      <span class="badge badge--mg">SF / Remote</span>
+    </div>
+    <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:8px;">ELLISTRIPONME · Full-time · $200K+</div>
+    <div class="tag-row">
+      <span class="badge badge--mg">WebRTC</span>
+      <span class="badge badge--mg">Go</span>
+      <span class="badge badge--mg">Kubernetes</span>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+</div>
+
+<nav class="bottom-nav">
+  <a href="/app.html" class="bottom-nav__item">
+    <span class="icon">🏠</span><span>Home</span>
+  </a>
+  <a href="/index.html" class="bottom-nav__item">
+    <span class="icon">📡</span><span>Live</span>
+  </a>
+  <a href="/community.html" class="bottom-nav__item">
+    <span class="icon">🌐</span><span>We</span>
+  </a>
+  <a href="/ai.html" class="bottom-nav__item">
+    <span class="icon">🎵</span><span>AI</span>
+  </a>
+  <a href="/pay.html" class="bottom-nav__item">
+    <span class="icon">👤</span><span>Profile</span>
+  </a>
+</nav>
+
+<div id="toast-container"></div>
+
+<script>
+  document.querySelectorAll('.news-item, .startup-card, .cyber-card').forEach(el => {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => {
+      const title = el.querySelector('.news-item__title, .startup-card__name, span[style*="font-weight"]')?.textContent;
+      if (!title) return;
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = title.length > 40 ? title.slice(0, 40) + '…' : title;
+      document.getElementById('toast-container').appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+    });
+  });
+</script>
+<script>
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function(){});
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELLLISTRIPY — Live Streams</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar__logo">ELLIS<span>TRIPY</span></div>
+  <div class="navbar__actions">
+    <a href="/stream.html" class="btn btn--ghost" id="btn-watch-demo">🎬 Watch Demo</a>
+    <button class="btn btn--primary" id="btn-go-live">🔴 Go Live</button>
+  </div>
+</nav>
+
+<!-- "Go Live" Modal -->
+<div class="modal-backdrop" id="go-live-modal">
+  <div class="modal">
+    <h2>🔴 Start a Live Stream</h2>
+    <div class="form-group">
+      <label for="streamer-name">Your Name / Channel</label>
+      <input type="text" id="streamer-name" placeholder="e.g. EllisCasts" maxlength="40" />
+    </div>
+    <div class="form-group">
+      <label for="stream-title">Stream Title</label>
+      <input type="text" id="stream-title" placeholder="What are you streaming today?" maxlength="80" />
+    </div>
+    <div class="form-group">
+      <label for="stream-category">Category</label>
+      <select id="stream-category">
+        <option>Gaming</option>
+        <option>Music</option>
+        <option>Talk Show</option>
+        <option>Sports</option>
+        <option>Art & Creative</option>
+        <option>Technology</option>
+        <option>Cooking</option>
+        <option>Travel</option>
+        <option>General</option>
+      </select>
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" id="btn-cancel-modal">Cancel</button>
+      <button class="btn btn--primary" id="btn-start-stream">Go Live 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hero (shown when no streams) -->
+<div class="hero" id="hero">
+  <h1>🔴 Welcome to ELLLISTRIPY</h1>
+  <p>Your live streaming ecosystem. Start a stream or tune in to watch live.</p>
+  <button class="btn btn--primary" id="btn-go-live-hero">🔴 Start Your First Stream</button>
+</div>
+
+<!-- Streams section -->
+<div id="streams-section" style="display:none">
+  <div class="section-header">
+    <h2>🔴 Live Now <span class="count" id="stream-count"></span></h2>
+  </div>
+  <div class="streams-grid" id="streams-grid"></div>
+</div>
+
+<!-- Toast -->
+<div id="toast-container"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+  let streams = {};
+
+  // ── Fetch initial streams ────────────────────────────────────────────────
+  async function loadStreams() {
+    const res = await fetch('/api/streams');
+    const list = await res.json();
+    streams = {};
+    list.forEach(s => (streams[s.id] = s));
+    renderStreams();
+  }
+
+  function renderStreams() {
+    const keys = Object.keys(streams);
+    const hero = document.getElementById('hero');
+    const section = document.getElementById('streams-section');
+    const grid = document.getElementById('streams-grid');
+    const countEl = document.getElementById('stream-count');
+
+    if (keys.length === 0) {
+      hero.style.display = '';
+      section.style.display = 'none';
+      return;
+    }
+    hero.style.display = 'none';
+    section.style.display = '';
+    countEl.textContent = `(${keys.length})`;
+
+    grid.innerHTML = '';
+    keys.forEach(id => {
+      const s = streams[id];
+      const initials = (s.streamer || '?').charAt(0).toUpperCase();
+      const card = document.createElement('div');
+      card.className = 'stream-card';
+      card.dataset.id = id;
+      card.innerHTML = `
+        <div class="stream-card__thumb">
+          <img src="${s.thumbnail}" alt="${escHtml(s.title)}" loading="lazy" />
+          <div class="stream-card__overlay"></div>
+          <span class="badge-live stream-card__live">LIVE</span>
+          <span class="stream-card__viewers" id="viewers-${id}">👁 ${s.viewerCount}</span>
+        </div>
+        <div class="stream-card__info">
+          <div class="stream-card__avatar">${initials}</div>
+          <div class="stream-card__meta">
+            <h3>${escHtml(s.title)}</h3>
+            <div class="streamer">${escHtml(s.streamer)}</div>
+            <div class="category">${escHtml(s.category)}</div>
+          </div>
+        </div>`;
+      card.addEventListener('click', () => {
+        window.location.href = `/stream.html?id=${id}`;
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  // ── Socket events ────────────────────────────────────────────────────────
+  socket.on('stream:created', (s) => {
+    streams[s.id] = s;
+    renderStreams();
+    toast(`🔴 ${escHtml(s.streamer)} just went live: ${escHtml(s.title)}`);
+  });
+
+  socket.on('stream:ended', ({ id }) => {
+    delete streams[id];
+    renderStreams();
+    toast('Stream ended.', 'error');
+  });
+
+  socket.on('viewer:count', ({ streamId, count }) => {
+    if (!streams[streamId]) return;
+    streams[streamId].viewerCount = count;
+    const el = document.getElementById(`viewers-${streamId}`);
+    if (el) el.textContent = `👁 ${count}`;
+  });
+
+  socket.on('stream:update', ({ streamId, title, category }) => {
+    if (!streams[streamId]) return;
+    streams[streamId].title = title;
+    streams[streamId].category = category;
+    renderStreams();
+  });
+
+  // ── Modal ────────────────────────────────────────────────────────────────
+  function openModal() {
+    document.getElementById('go-live-modal').classList.add('open');
+    document.getElementById('streamer-name').focus();
+  }
+  function closeModal() {
+    document.getElementById('go-live-modal').classList.remove('open');
+  }
+
+  document.getElementById('btn-go-live').addEventListener('click', openModal);
+  document.getElementById('btn-go-live-hero').addEventListener('click', openModal);
+  document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+  document.getElementById('go-live-modal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+
+  document.getElementById('btn-start-stream').addEventListener('click', async () => {
+    const streamer = document.getElementById('streamer-name').value.trim();
+    const title    = document.getElementById('stream-title').value.trim();
+    const category = document.getElementById('stream-category').value;
+
+    if (!streamer || !title) {
+      toast('Please fill in your name and stream title.', 'error');
+      return;
+    }
+
+    const res = await fetch('/api/streams', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ streamer, title, category }),
+    });
+    const data = await res.json();
+    closeModal();
+    if (data.id) {
+      window.location.href = `/broadcast.html?id=${data.id}&streamer=${encodeURIComponent(streamer)}`;
+    }
+  });
+
+  // ── Demo button ──────────────────────────────────────────────────────────
+  document.getElementById('btn-watch-demo').addEventListener('click', async (e) => {
+    const keys = Object.keys(streams);
+    if (keys.length > 0) return; // let href work
+    e.preventDefault();
+    // Create a demo stream then redirect
+    const res = await fetch('/api/streams', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ streamer: 'EllisCasts', title: '🎮 Welcome to ELLLISTRIPY! (Demo Stream)', category: 'Gaming' }),
+    });
+    const data = await res.json();
+    if (data.id) window.location.href = `/stream.html?id=${data.id}`;
+  });
+
+  // ── Utils ────────────────────────────────────────────────────────────────
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function toast(msg, type = '') {
+    const container = document.getElementById('toast-container');
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+
+  loadStreams();
+</script>
+<script>
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function(){});
+</script>
+</body>
+</html>

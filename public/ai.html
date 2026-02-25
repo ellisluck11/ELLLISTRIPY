@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#000005" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ELLisTripOnMe" />
+  <link rel="apple-touch-icon" href="/icon-512.png" />
+  <title>ELLISTRIPONAI — Music AI</title>
+  <link rel="stylesheet" href="/app.css" />
+  <style>
+    /* Mini player bar */
+    .mini-player {
+      position: fixed;
+      bottom: var(--nav-h);
+      left: 0; right: 0;
+      height: 56px;
+      background: rgba(0, 0, 5, 0.96);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(68,153,255,0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      z-index: 150;
+    }
+    .mini-player__cover {
+      width: 38px; height: 38px;
+      border-radius: 6px;
+      background: var(--fog3);
+      border: 1px solid rgba(68,153,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--co-glow);
+    }
+    .mini-player__info { flex: 1; overflow: hidden; }
+    .mini-player__title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--co-lt);
+    }
+    .mini-player__genre { font-size: 0.68rem; color: var(--text-dim); }
+    .mini-player__controls { display: flex; gap: 12px; font-size: 1.2rem; cursor: pointer; }
+
+    /* Progress bar under player */
+    .mini-player__progress {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--fog3);
+    }
+    .mini-player__progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--cobalt), var(--emerald));
+      width: 35%;
+      animation: track-progress 60s linear infinite;
+    }
+    @keyframes track-progress {
+      from { width: 0%; }
+      to   { width: 100%; }
+    }
+
+    .generate-card {
+      margin: 0 14px 14px;
+      background: linear-gradient(135deg, #020210 0%, #04041c 50%, #020214 100%);
+      border: 1px solid rgba(68,153,255,0.25);
+      border-radius: 16px;
+      padding: 20px 18px;
+      text-align: center;
+    }
+    .generate-card h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--co-lt);
+      text-shadow: 0 0 12px var(--co-glow);
+      margin-bottom: 6px;
+    }
+    .generate-card p {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="app-nav">
+  <a href="/app.html" class="app-nav__back">← Home</a>
+  <div class="app-nav__logo">ELLisTripOnMe</div>
+  <span class="badge badge--co">AI</span>
+</nav>
+
+<div class="page" style="padding-bottom:calc(var(--nav-h)*2 + 56px + 12px)">
+
+  <div class="page-header">
+    <div class="page-header__eyebrow">ELLISTRIPONAI</div>
+    <h1 class="page-header__title">
+      <span style="background:linear-gradient(135deg,var(--co-lt),var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 8px var(--co-glow));">Music AI</span>
+    </h1>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-box__val cobalt">12K</span>
+      <div class="stat-box__label">Tracks Made</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box__val cobalt">8</span>
+      <div class="stat-box__label">Genres</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box__val cobalt">4s</span>
+      <div class="stat-box__label">Avg Generate</div>
+    </div>
+  </div>
+
+  <!-- Waveform visualizer -->
+  <div class="waveform-container" id="wave-container">
+    <div class="waveform" id="waveform"></div>
+    <div class="waveform-label" id="wave-label">● NOW PLAYING — COBALT VOID</div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn--ghost-co btn--sm" id="btn-prev">⏮</button>
+      <button class="btn btn--co btn--sm" id="btn-play-pause">⏸ Pause</button>
+      <button class="btn btn--ghost-co btn--sm" id="btn-next">⏭</button>
+    </div>
+  </div>
+
+  <!-- Genre selector -->
+  <div class="section">
+    <div class="section__header">
+      <span class="section__title">🎛️ Genre / Mood</span>
+    </div>
+  </div>
+
+  <div class="genre-chips">
+    <div class="genre-chip active" data-genre="Cyberpunk Lo-Fi">Cyberpunk Lo-Fi</div>
+    <div class="genre-chip" data-genre="Dark Ambient">Dark Ambient</div>
+    <div class="genre-chip" data-genre="Neon Bass">Neon Bass</div>
+    <div class="genre-chip" data-genre="Void Chill">Void Chill</div>
+    <div class="genre-chip" data-genre="Emerald House">Emerald House</div>
+    <div class="genre-chip" data-genre="Cobalt Trap">Cobalt Trap</div>
+    <div class="genre-chip" data-genre="Wilderness Beat">Wilderness Beat</div>
+    <div class="genre-chip" data-genre="Deep Techno">Deep Techno</div>
+  </div>
+
+  <!-- Generate card -->
+  <div class="generate-card">
+    <h2>✦ AI Track Generator</h2>
+    <p>Pick a genre and vibe — the AI creates a full track in seconds</p>
+    <button class="btn btn--co btn--full" id="btn-generate">⚡ Generate New Track</button>
+    <div id="generating-msg" style="margin-top:10px;font-family:'Orbitron',sans-serif;font-size:0.65rem;letter-spacing:1.5px;color:var(--muted);display:none;">GENERATING…</div>
+  </div>
+
+  <!-- Track list -->
+  <div class="section">
+    <div class="section__header">
+      <span class="section__title">🎵 Your AI Tracks</span>
+      <span class="section__link" id="track-count">12 tracks</span>
+    </div>
+  </div>
+
+  <div class="cyber-card" style="padding:0;overflow:hidden;" id="track-list">
+    <!-- Populated by JS -->
+  </div>
+
+  <div class="spacer"></div>
+</div>
+
+<!-- Mini player -->
+<div class="mini-player">
+  <div class="mini-player__cover">🎵</div>
+  <div class="mini-player__info">
+    <div class="mini-player__title" id="mp-title">Cobalt Void — Cyberpunk Lo-Fi</div>
+    <div class="mini-player__genre" id="mp-genre">Generated by ELLISTRIPONAI</div>
+  </div>
+  <div class="mini-player__controls">
+    <span id="mp-play">⏸</span>
+    <span>⏭</span>
+  </div>
+  <div class="mini-player__progress">
+    <div class="mini-player__progress-fill" id="progress-fill"></div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <a href="/app.html" class="bottom-nav__item">
+    <span class="icon">🏠</span><span>Home</span>
+  </a>
+  <a href="/index.html" class="bottom-nav__item">
+    <span class="icon">📡</span><span>Live</span>
+  </a>
+  <a href="/community.html" class="bottom-nav__item">
+    <span class="icon">🌐</span><span>We</span>
+  </a>
+  <a href="/ai.html" class="bottom-nav__item active">
+    <span class="icon">🎵</span><span>AI</span>
+  </a>
+  <a href="/pay.html" class="bottom-nav__item">
+    <span class="icon">👤</span><span>Profile</span>
+  </a>
+</nav>
+
+<div id="toast-container"></div>
+
+<script>
+  // ── Waveform bars ──────────────────────────────────────────────────────
+  const wf = document.getElementById('waveform');
+  const HEIGHTS = [18,30,50,40,60,35,55,45,28,62,38,52,22,48,32,58,42,25,46,36,54,44,20,56,34];
+  HEIGHTS.forEach((h, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'wave-bar';
+    bar.style.setProperty('--h', `${h}px`);
+    bar.style.setProperty('--dur', `${(0.7 + Math.random() * 0.8).toFixed(2)}s`);
+    bar.style.setProperty('--dly', `${(i * 0.04).toFixed(2)}s`);
+    wf.appendChild(bar);
+  });
+
+  // ── Track data ─────────────────────────────────────────────────────────
+  const TRACKS = [
+    { num: 1, icon: '🌌', name: 'Cobalt Void',       genre: 'Cyberpunk Lo-Fi', dur: '3:42', playing: true  },
+    { num: 2, icon: '🌿', name: 'Emerald Forest Run', genre: 'Wilderness Beat', dur: '4:12', playing: false },
+    { num: 3, icon: '⚡', name: 'Neon Rain Dance',   genre: 'Neon Bass',        dur: '2:58', playing: false },
+    { num: 4, icon: '🕳️', name: 'Into the Void',     genre: 'Dark Ambient',     dur: '5:30', playing: false },
+    { num: 5, icon: '🏙️', name: 'Silicon Dreams',    genre: 'Deep Techno',      dur: '3:18', playing: false },
+    { num: 6, icon: '🌙', name: 'Midnight Circuit',  genre: 'Cobalt Trap',      dur: '4:05', playing: false },
+  ];
+
+  let nowPlaying = 0;
+
+  function renderTracks() {
+    const list = document.getElementById('track-list');
+    list.innerHTML = '';
+    TRACKS.forEach((t, idx) => {
+      const div = document.createElement('div');
+      div.className = `track-item${t.playing ? ' playing' : ''}`;
+      div.innerHTML = `
+        <span class="track-item__num">${t.playing ? '▶' : t.num}</span>
+        <div class="track-item__cover">${t.icon}</div>
+        <div class="track-item__info">
+          <div class="track-item__name">${t.name}</div>
+          <div class="track-item__genre">${t.genre}</div>
+        </div>
+        <span class="track-item__dur">${t.dur}</span>`;
+      div.addEventListener('click', () => playTrack(idx));
+      list.appendChild(div);
+    });
+    const playing = TRACKS[nowPlaying];
+    document.getElementById('wave-label').textContent = `● NOW PLAYING — ${playing.name.toUpperCase()}`;
+    document.getElementById('mp-title').textContent   = `${playing.name} — ${playing.genre}`;
+  }
+
+  function playTrack(idx) {
+    TRACKS[nowPlaying].playing = false;
+    nowPlaying = idx;
+    TRACKS[nowPlaying].playing = true;
+    renderTracks();
+  }
+
+  renderTracks();
+
+  // ── Genre chips ────────────────────────────────────────────────────────
+  document.querySelectorAll('.genre-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.genre-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+
+  // ── Generate ───────────────────────────────────────────────────────────
+  const TRACK_NAMES = [
+    'Void Walker','Cobalt Pulse','Emerald Drift','Neon Maze',
+    'Static Forest','Circuit Rain','Deep Signal','Cyber Moss',
+    'Electric Fog','Starfield Low','Midnight Data','Ivy Protocol',
+  ];
+
+  document.getElementById('btn-generate').addEventListener('click', () => {
+    const genMsg = document.getElementById('generating-msg');
+    const btn    = document.getElementById('btn-generate');
+    const genre  = document.querySelector('.genre-chip.active')?.dataset.genre || 'Cyberpunk Lo-Fi';
+
+    btn.disabled = true;
+    genMsg.style.display = 'block';
+
+    setTimeout(() => {
+      const name = TRACK_NAMES[Math.floor(Math.random() * TRACK_NAMES.length)];
+      const dur  = `${Math.floor(2 + Math.random() * 3)}:${String(Math.floor(Math.random()*60)).padStart(2,'0')}`;
+      const icons = ['🎵','🌌','⚡','🎶','🎼','🎹','🎸','🎺'];
+      const icon  = icons[Math.floor(Math.random() * icons.length)];
+
+      TRACKS.forEach(t => t.playing = false);
+      TRACKS.unshift({ num: TRACKS.length + 1, icon, name, genre, dur, playing: true });
+      nowPlaying = 0;
+      renderTracks();
+
+      document.getElementById('track-count').textContent = `${TRACKS.length} tracks`;
+      genMsg.style.display = 'none';
+      btn.disabled = false;
+
+      const t = document.createElement('div');
+      t.className = 'toast cobalt';
+      t.textContent = `Generated: "${name}" (${genre})`;
+      document.getElementById('toast-container').appendChild(t);
+      setTimeout(() => t.remove(), 3500);
+    }, 1800);
+  });
+
+  // ── Play/Pause ─────────────────────────────────────────────────────────
+  let playing = true;
+  function togglePlay() {
+    playing = !playing;
+    const bars = document.querySelectorAll('.wave-bar');
+    bars.forEach(b => {
+      b.style.animationPlayState = playing ? 'running' : 'paused';
+    });
+    document.getElementById('btn-play-pause').textContent = playing ? '⏸ Pause' : '▶ Play';
+    document.getElementById('mp-play').textContent = playing ? '⏸' : '▶';
+    const fill = document.getElementById('progress-fill');
+    if (fill) fill.style.animationPlayState = playing ? 'running' : 'paused';
+  }
+
+  document.getElementById('btn-play-pause').addEventListener('click', togglePlay);
+  document.getElementById('mp-play').addEventListener('click', togglePlay);
+  document.getElementById('btn-prev').addEventListener('click', () => {
+    playTrack((nowPlaying - 1 + TRACKS.length) % TRACKS.length);
+  });
+  document.getElementById('btn-next').addEventListener('click', () => {
+    playTrack((nowPlaying + 1) % TRACKS.length);
+  });
+</script>
+<script>
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function(){});
+</script>
+</body>
+</html>

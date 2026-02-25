@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#000005" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ELLisTripOnMe" />
+  <link rel="apple-touch-icon" href="/icon-512.png" />
+  <title>ELLISTRIPONSHOP — Shopping</title>
+  <link rel="stylesheet" href="/app.css" />
+  <style>
+    .drop-banner {
+      margin: 0 14px 14px;
+      background: linear-gradient(135deg, #0a0800 0%, #1a1000 40%, #050510 100%);
+      border: 1px solid rgba(255,170,0,0.3);
+      border-radius: 16px;
+      padding: 20px 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 28px rgba(255,170,0,0.06);
+    }
+    .drop-banner::before {
+      content: '🔥';
+      position: absolute;
+      right: 16px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 4rem;
+      opacity: 0.15;
+    }
+    .drop-banner__label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 2.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .drop-banner__title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--amber);
+      text-shadow: 0 0 12px var(--ab-glow);
+      margin-bottom: 4px;
+    }
+    .drop-banner__timer {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+    }
+    .drop-banner__timer span {
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .cart-fab {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 16px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--amber);
+      color: #000;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 12px 24px;
+      border-radius: 100px;
+      box-shadow: 0 0 20px var(--ab-glow);
+      cursor: pointer;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 150;
+      transition: filter 0.15s;
+    }
+    .cart-fab:hover { filter: brightness(1.15); }
+    .cart-count {
+      background: #000;
+      color: var(--amber);
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 900;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="app-nav">
+  <a href="/app.html" class="app-nav__back">← Home</a>
+  <div class="app-nav__logo">ELLisTripOnMe</div>
+  <span class="badge badge--amber">SHOP</span>
+</nav>
+
+<div class="page">
+
+  <div class="page-header">
+    <div class="page-header__eyebrow">ELLISTRIPONSHOP</div>
+    <h1 class="page-header__title"
+        style="--p-color1:var(--amber);--p-color2:var(--magenta);--p-glow:var(--ab-glow)">
+      <span class="accent" style="background:linear-gradient(135deg,var(--amber),var(--magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Shopping</span>
+    </h1>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-box__val amber">48</span>
+      <div class="stat-box__label">Drops Today</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box__val amber">3.4K</span>
+      <div class="stat-box__label">Sold Today</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box__val amber">12</span>
+      <div class="stat-box__label">Limited Left</div>
+    </div>
+  </div>
+
+  <!-- Featured Drop -->
+  <div class="drop-banner">
+    <div class="drop-banner__label">FEATURED DROP</div>
+    <div class="drop-banner__title">Cyber Ivy Collection</div>
+    <div class="drop-banner__timer">Ends in <span id="timer">02:44:18</span></div>
+    <button class="btn btn--amber btn--sm">🛒 Shop the Drop</button>
+  </div>
+
+  <!-- Category chips -->
+  <div class="section">
+    <div class="section__header">
+      <span class="section__title">🛍️ Categories</span>
+    </div>
+  </div>
+
+  <div class="chips">
+    <div class="chip active">All</div>
+    <div class="chip">Apparel</div>
+    <div class="chip">Digital</div>
+    <div class="chip">Collectibles</div>
+    <div class="chip">Stream Gear</div>
+    <div class="chip">Limited</div>
+  </div>
+
+  <!-- Products grid -->
+  <div class="section">
+    <div class="section__header">
+      <span class="section__title">⚡ Featured Items</span>
+      <span class="section__link">See All →</span>
+    </div>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-card__img">🧥</div>
+      <div class="product-card__info">
+        <div class="product-card__name">Neon Ivy Hoodie</div>
+        <div class="product-card__price">88 EC · $42</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-card__img">🕶️</div>
+      <div class="product-card__info">
+        <div class="product-card__name">Cobalt Visor</div>
+        <div class="product-card__price">55 EC · $28</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-card__img">🎮</div>
+      <div class="product-card__info">
+        <div class="product-card__name">Stream Pad Pro</div>
+        <div class="product-card__price">144 EC · $72</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-card__img">💎</div>
+      <div class="product-card__info">
+        <div class="product-card__name">Emerald Badge</div>
+        <div class="product-card__price">33 EC · $16</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-card__img">🎴</div>
+      <div class="product-card__info">
+        <div class="product-card__name">Void Collectible</div>
+        <div class="product-card__price">222 EC · Limited</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-card__img">🎧</div>
+      <div class="product-card__info">
+        <div class="product-card__name">Cyber Cans</div>
+        <div class="product-card__price">188 EC · $94</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="spacer"></div>
+</div>
+
+<!-- Cart FAB -->
+<button class="cart-fab" id="cart-fab">
+  🛒 Cart <span class="cart-count" id="cart-count">0</span>
+</button>
+
+<nav class="bottom-nav">
+  <a href="/app.html" class="bottom-nav__item">
+    <span class="icon">🏠</span><span>Home</span>
+  </a>
+  <a href="/index.html" class="bottom-nav__item">
+    <span class="icon">📡</span><span>Live</span>
+  </a>
+  <a href="/community.html" class="bottom-nav__item">
+    <span class="icon">🌐</span><span>We</span>
+  </a>
+  <a href="/ai.html" class="bottom-nav__item">
+    <span class="icon">🎵</span><span>AI</span>
+  </a>
+  <a href="/pay.html" class="bottom-nav__item">
+    <span class="icon">👤</span><span>Profile</span>
+  </a>
+</nav>
+
+<div id="toast-container"></div>
+
+<script>
+  let cartItems = 0;
+
+  // Category chips
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+
+  // Product cards — add to cart
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('click', () => {
+      cartItems++;
+      document.getElementById('cart-count').textContent = cartItems;
+      const name = card.querySelector('.product-card__name').textContent;
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = `Added "${name}" to cart`;
+      document.getElementById('toast-container').appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+    });
+  });
+
+  // Countdown timer
+  let secs = 2 * 3600 + 44 * 60 + 18;
+  function tick() {
+    if (secs <= 0) return;
+    secs--;
+    const h = String(Math.floor(secs / 3600)).padStart(2, '0');
+    const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+    const s = String(secs % 60).padStart(2, '0');
+    const el = document.getElementById('timer');
+    if (el) el.textContent = `${h}:${m}:${s}`;
+  }
+  setInterval(tick, 1000);
+</script>
+<script>
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function(){});
+</script>
+</body>
+</html>

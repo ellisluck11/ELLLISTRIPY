@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#000005" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ELLisTripOnMe" />
+  <link rel="apple-touch-icon" href="/icon-512.png" />
+  <title>ELLISTRIPONPAY — Profile &amp; Wallet</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+
+<nav class="app-nav">
+  <a href="/app.html" class="app-nav__back">← Home</a>
+  <div class="app-nav__logo">ELLisTripOnMe</div>
+  <span class="badge badge--em">PAY</span>
+</nav>
+
+<div class="page">
+
+  <!-- Profile Hero -->
+  <div class="profile-hero">
+    <div class="avatar avatar--xl" style="background:linear-gradient(135deg,var(--emerald),var(--cobalt));">E</div>
+    <div class="profile-hero__info">
+      <div class="profile-hero__name glow-em">EllisCasts</div>
+      <div class="profile-hero__handle">@elliscasts · Top Creator ⭐</div>
+      <div class="profile-hero__stats">
+        <span><strong>48.2K</strong> Followers</span>
+        <span><strong>312</strong> Following</span>
+        <span><strong>1.4K</strong> Streams</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:0 14px 14px;display:flex;gap:8px;">
+    <button class="btn btn--ghost" style="flex:1;">✏️ Edit Profile</button>
+    <button class="btn btn--em" style="flex:1;">📡 Go Live</button>
+  </div>
+
+  <div class="divider" style="margin:0 14px 14px;"></div>
+
+  <!-- Wallet card -->
+  <div class="wallet-card">
+    <div class="wallet-card__label">ELLISTRIP COINS BALANCE</div>
+    <div class="wallet-card__balance" id="balance">2,840</div>
+    <div class="wallet-card__currency">EC Coins · ≈ $142.00 USD</div>
+    <div class="wallet-card__actions">
+      <button class="btn btn--em btn--sm" id="btn-receive">↓ Receive</button>
+      <button class="btn btn--ghost btn--sm" id="btn-send">↑ Send</button>
+      <button class="btn btn--ghost-co btn--sm" id="btn-buy">＋ Buy EC</button>
+    </div>
+  </div>
+
+  <!-- Quick stats -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-box__val">$842</span>
+      <div class="stat-box__label">Earned</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box__val cobalt">18</span>
+      <div class="stat-box__label">Gifted</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box__val">4</span>
+      <div class="stat-box__label">Subscribers</div>
+    </div>
+  </div>
+
+  <!-- Transactions -->
+  <div class="section">
+    <div class="section__header">
+      <span class="section__title">💰 Transactions</span>
+      <span class="section__link">All →</span>
+    </div>
+  </div>
+
+  <div class="cyber-card" style="padding:0;overflow:hidden;">
+    <div class="tx-item">
+      <div class="tx-item__icon" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.2);">🎁</div>
+      <div class="tx-item__info">
+        <div class="tx-item__desc">Gift from NeonWanderer</div>
+        <div class="tx-item__date">Feb 25, 2026 · 3:44 AM</div>
+      </div>
+      <div class="tx-item__amount in">+120 EC</div>
+    </div>
+    <div class="tx-item">
+      <div class="tx-item__icon" style="background:rgba(0,85,255,0.1);border:1px solid rgba(0,85,255,0.2);">🛒</div>
+      <div class="tx-item__info">
+        <div class="tx-item__desc">Neon Ivy Hoodie purchase</div>
+        <div class="tx-item__date">Feb 24, 2026 · 11:22 PM</div>
+      </div>
+      <div class="tx-item__amount out">−88 EC</div>
+    </div>
+    <div class="tx-item">
+      <div class="tx-item__icon" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.2);">📡</div>
+      <div class="tx-item__info">
+        <div class="tx-item__desc">Stream earnings — Cyber Maze Debut</div>
+        <div class="tx-item__date">Feb 24, 2026 · 5:00 AM</div>
+      </div>
+      <div class="tx-item__amount in">+440 EC</div>
+    </div>
+    <div class="tx-item">
+      <div class="tx-item__icon" style="background:rgba(255,0,204,0.08);border:1px solid rgba(255,0,204,0.18);">📢</div>
+      <div class="tx-item__info">
+        <div class="tx-item__desc">Ad spend — Neon Ivy Drop</div>
+        <div class="tx-item__date">Feb 23, 2026 · 2:10 PM</div>
+      </div>
+      <div class="tx-item__amount out">−200 EC</div>
+    </div>
+    <div class="tx-item">
+      <div class="tx-item__icon" style="background:rgba(255,170,0,0.1);border:1px solid rgba(255,170,0,0.2);">💎</div>
+      <div class="tx-item__info">
+        <div class="tx-item__desc">Void Collectible purchase</div>
+        <div class="tx-item__date">Feb 22, 2026 · 9:55 PM</div>
+      </div>
+      <div class="tx-item__amount out">−222 EC</div>
+    </div>
+    <div class="tx-item">
+      <div class="tx-item__icon" style="background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.2);">＋</div>
+      <div class="tx-item__info">
+        <div class="tx-item__desc">EC Coins top-up</div>
+        <div class="tx-item__date">Feb 20, 2026 · 1:00 PM</div>
+      </div>
+      <div class="tx-item__amount in">+1000 EC</div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+</div>
+
+<nav class="bottom-nav">
+  <a href="/app.html" class="bottom-nav__item">
+    <span class="icon">🏠</span><span>Home</span>
+  </a>
+  <a href="/index.html" class="bottom-nav__item">
+    <span class="icon">📡</span><span>Live</span>
+  </a>
+  <a href="/community.html" class="bottom-nav__item">
+    <span class="icon">🌐</span><span>We</span>
+  </a>
+  <a href="/ai.html" class="bottom-nav__item">
+    <span class="icon">🎵</span><span>AI</span>
+  </a>
+  <a href="/pay.html" class="bottom-nav__item active">
+    <span class="icon">👤</span><span>Profile</span>
+  </a>
+</nav>
+
+<div id="toast-container"></div>
+
+<script>
+  function toast(msg, type) {
+    const t = document.createElement('div');
+    t.className = `toast ${type || ''}`;
+    t.textContent = msg;
+    document.getElementById('toast-container').appendChild(t);
+    setTimeout(() => t.remove(), 3500);
+  }
+
+  document.getElementById('btn-receive').addEventListener('click', () => {
+    toast('Your EC receive address copied! 🔗', 'cobalt');
+  });
+
+  document.getElementById('btn-send').addEventListener('click', () => {
+    const amount = prompt('Send how many EC coins?');
+    if (amount && !isNaN(Number(amount)) && Number(amount) > 0) {
+      const curr = parseInt(document.getElementById('balance').textContent.replace(/,/g,''));
+      if (Number(amount) > curr) { toast('Insufficient balance.', 'error'); return; }
+      document.getElementById('balance').textContent = (curr - Number(amount)).toLocaleString();
+      toast(`Sent ${amount} EC ✓`, '');
+    }
+  });
+
+  document.getElementById('btn-buy').addEventListener('click', () => {
+    toast('Opening EC Coins store…', 'cobalt');
+  });
+
+  document.querySelector('.btn--ghost[style*="Edit"]')?.addEventListener('click', () => {
+    toast('Edit profile coming soon!', '');
+  });
+  document.querySelector('.btn--em[style*="Go Live"]')?.addEventListener('click', () => {
+    window.location.href = '/index.html';
+  });
+</script>
+<script>
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function(){});
+</script>
+</body>
+</html>
