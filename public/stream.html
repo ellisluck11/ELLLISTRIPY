@@ -23,7 +23,9 @@
   <!-- Left: Video + Info -->
   <div class="viewer-main">
     <div class="video-wrapper" id="video-wrapper">
-      <div class="video-placeholder">
+      <video id="remote-video" autoplay playsinline
+        style="width:100%;height:100%;object-fit:cover;display:none;background:#000;"></video>
+      <div class="video-placeholder" id="video-placeholder">
         <div class="pulse">📡</div>
         <p id="stream-status-msg">Connecting to stream…</p>
       </div>
@@ -72,10 +74,9 @@
   const streamId = params.get('id');
   const socket   = io();
   let myUsername = '';
+  let pc = null; // RTCPeerConnection to broadcaster
 
-  if (!streamId) {
-    window.location.href = '/';
-  }
+  if (!streamId) window.location.href = '/';
 
   // ── Load stream info ─────────────────────────────────────────────────────
   async function loadStream() {
@@ -91,24 +92,55 @@
     document.getElementById('stream-category').textContent = s.category;
     updateViewerCount(s.viewerCount);
 
-    // Show live placeholder with stream thumbnail
-    document.getElementById('video-wrapper').innerHTML = `
-      <div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000;">
-        <img src="${escHtml(s.thumbnail)}" style="width:100%;height:100%;object-fit:cover;opacity:0.3;" />
-        <div style="position:absolute;display:flex;flex-direction:column;align-items:center;gap:16px;color:#fff;text-align:center;padding:24px;">
-          <div class="pulse" style="font-size:2.5rem;">📡</div>
-          <p style="font-size:1.1rem;font-weight:700;">${escHtml(s.streamer)} is LIVE</p>
-          <p style="color:var(--text-muted);font-size:0.9rem;">Use a media player or OBS stream key to view the actual video feed.</p>
-          <span class="badge-live" style="font-size:0.85rem;padding:4px 10px;">● LIVE</span>
-        </div>
-      </div>`;
-
-    // Join socket room
     const savedName = localStorage.getItem('elllistripy_username') || '';
     document.getElementById('chat-username').value = savedName;
     myUsername = savedName || 'Anonymous';
     socket.emit('viewer:join', { streamId, username: myUsername });
+
+    // Signal broadcaster we're ready for video
+    initWebRTC();
   }
+
+  // ── WebRTC viewer ────────────────────────────────────────────────────────
+  function initWebRTC() {
+    pc = new RTCPeerConnection({
+      iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+    });
+
+    pc.ontrack = ({ streams }) => {
+      const video = document.getElementById('remote-video');
+      video.srcObject = streams[0];
+      video.style.display = 'block';
+      document.getElementById('video-placeholder').style.display = 'none';
+      document.getElementById('stream-status-msg').textContent = '';
+    };
+
+    pc.onicecandidate = ({ candidate }) => {
+      if (candidate && broadcasterSocketId) {
+        socket.emit('webrtc:ice-candidate', { toSocketId: broadcasterSocketId, candidate });
+      }
+    };
+
+    // Tell broadcaster we're ready
+    socket.emit('webrtc:viewer-ready', { streamId });
+  }
+
+  let broadcasterSocketId = null;
+
+  // Receive offer from broadcaster
+  socket.on('webrtc:offer', async ({ offer, fromSocketId }) => {
+    if (!pc) return;
+    broadcasterSocketId = fromSocketId;
+    await pc.setRemoteDescription(new RTCSessionDescription(offer));
+    const answer = await pc.createAnswer();
+    await pc.setLocalDescription(answer);
+    socket.emit('webrtc:answer', { toSocketId: fromSocketId, answer });
+  });
+
+  // Receive ICE candidate from broadcaster
+  socket.on('webrtc:ice-candidate', async ({ candidate }) => {
+    if (pc && candidate) await pc.addIceCandidate(new RTCIceCandidate(candidate));
+  });
 
   // ── Socket events ────────────────────────────────────────────────────────
   socket.on('chat:history', (messages) => {
@@ -129,6 +161,10 @@
   socket.on('stream:ended', ({ id }) => {
     if (id !== streamId) return;
     toast('This stream has ended.', 'error');
+    const video = document.getElementById('remote-video');
+    video.style.display = 'none';
+    document.getElementById('video-placeholder').style.display = 'flex';
+    document.getElementById('stream-status-msg').textContent = 'Stream has ended.';
     setTimeout(() => (window.location.href = '/'), 3000);
   });
 
@@ -146,13 +182,11 @@
     const username = nameEl.value.trim() || 'Anonymous';
     const message  = input.value.trim();
     if (!message) return;
-
     myUsername = username;
     localStorage.setItem('elllistripy_username', username);
     socket.emit('chat:message', { streamId, username, message });
     input.value = '';
   }
-
   document.getElementById('chat-send').addEventListener('click', sendMessage);
   document.getElementById('chat-input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') sendMessage();
@@ -178,18 +212,12 @@
     document.getElementById('viewer-pill').textContent       = `${count} watching`;
   }
 
-  // ── Go Live nav button ───────────────────────────────────────────────────
   document.getElementById('btn-go-live-nav').addEventListener('click', () => {
     window.location.href = '/';
   });
 
-  // ── Utils ────────────────────────────────────────────────────────────────
   function escHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
   function toast(msg, type = '') {

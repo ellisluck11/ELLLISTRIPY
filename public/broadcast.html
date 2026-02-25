@@ -22,6 +22,24 @@
   <h1>🔴 You're Live!</h1>
   <p class="subtitle" id="dash-streamer-label">Loading your stream…</p>
 
+  <!-- HTTPS / camera warning -->
+  <div id="camera-warning" style="display:none;background:#1a0a00;border:1px solid #ff6600;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:0.88rem;color:#ffaa55;">
+    ⚠️ <strong>Camera blocked.</strong> Browsers require HTTPS to access the camera over a network.<br>
+    Open this page on <strong id="https-link-text"></strong> instead, then accept the security warning.
+  </div>
+
+  <!-- Camera preview -->
+  <div style="position:relative;width:100%;max-width:560px;margin:0 auto 20px;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;">
+    <video id="local-video" autoplay muted playsinline
+      style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+    <div id="camera-placeholder" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#aaa;">
+      <div style="font-size:2.5rem;">📷</div>
+      <p style="margin:0;font-size:0.9rem;">Camera not started</p>
+      <button class="btn btn--primary" id="btn-start-camera" style="font-size:0.82rem;padding:8px 20px;">▶ Start Camera</button>
+    </div>
+    <div id="live-badge" style="display:none;position:absolute;top:10px;left:10px;background:#e11;color:#fff;font-size:0.7rem;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:1px;">● LIVE</div>
+  </div>
+
   <!-- Stats -->
   <div class="stat-row">
     <div class="stat-box">
@@ -93,9 +111,17 @@
   let messageCount = 0;
   let startTime    = Date.now();
   let durationTimer;
+  let localStream  = null;
+  const peerConnections = {}; // viewerSocketId -> RTCPeerConnection
 
-  if (!streamId) {
-    window.location.href = '/';
+  if (!streamId) window.location.href = '/';
+
+  // ── HTTPS check ──────────────────────────────────────────────────────────
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+    const httpsUrl = location.href.replace('http:', 'https:').replace(':3000', ':3443');
+    document.getElementById('camera-warning').style.display = 'block';
+    document.getElementById('https-link-text').innerHTML =
+      `<a href="${httpsUrl}" style="color:#ff9944">${httpsUrl}</a>`;
   }
 
   // ── Load stream ──────────────────────────────────────────────────────────
@@ -107,24 +133,75 @@
       return;
     }
     const s = await res.json();
-
     document.title = `Broadcasting: ${s.title} — ELLLISTRIPY`;
     document.getElementById('dash-streamer-label').textContent =
       `Streaming as ${s.streamer} · ${s.category}`;
-
     document.getElementById('update-title').value    = s.title;
     document.getElementById('update-category').value = s.category;
-
     const link = `${window.location.origin}/stream.html?id=${streamId}`;
     document.getElementById('stream-link').value = link;
-
-    // Join as streamer (viewer too for viewer count)
     socket.emit('viewer:join', { streamId, username: s.streamer });
-
-    // Start duration timer
+    socket.emit('webrtc:register-broadcaster', { streamId });
     startTime = new Date(s.startedAt).getTime();
     updateDuration();
     durationTimer = setInterval(updateDuration, 1000);
+  }
+
+  // ── Camera ───────────────────────────────────────────────────────────────
+  document.getElementById('btn-start-camera').addEventListener('click', startCamera);
+
+  async function startCamera() {
+    try {
+      localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      const vid = document.getElementById('local-video');
+      vid.srcObject = localStream;
+      document.getElementById('camera-placeholder').style.display = 'none';
+      document.getElementById('live-badge').style.display = 'block';
+      toast('Camera started! Viewers will see your stream.', 'success');
+    } catch (err) {
+      if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+        toast('Camera permission denied. Please allow camera access.', 'error');
+        if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+          document.getElementById('camera-warning').style.display = 'block';
+        }
+      } else {
+        toast(`Camera error: ${err.message}`, 'error');
+      }
+    }
+  }
+
+  // ── WebRTC broadcaster ───────────────────────────────────────────────────
+  // A new viewer is ready — create an offer for them
+  socket.on('webrtc:viewer-connected', async ({ viewerSocketId }) => {
+    if (!localStream) return; // camera not started
+    const pc = createPeerConnection(viewerSocketId);
+    localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    socket.emit('webrtc:offer', { toSocketId: viewerSocketId, offer });
+  });
+
+  // Receive answer from viewer
+  socket.on('webrtc:answer', async ({ answer, fromSocketId }) => {
+    const pc = peerConnections[fromSocketId];
+    if (pc) await pc.setRemoteDescription(new RTCSessionDescription(answer));
+  });
+
+  // Receive ICE candidate from viewer
+  socket.on('webrtc:ice-candidate', async ({ candidate, fromSocketId }) => {
+    const pc = peerConnections[fromSocketId];
+    if (pc && candidate) await pc.addIceCandidate(new RTCIceCandidate(candidate));
+  });
+
+  function createPeerConnection(viewerSocketId) {
+    const pc = new RTCPeerConnection({
+      iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+    });
+    peerConnections[viewerSocketId] = pc;
+    pc.onicecandidate = ({ candidate }) => {
+      if (candidate) socket.emit('webrtc:ice-candidate', { toSocketId: viewerSocketId, candidate });
+    };
+    return pc;
   }
 
   // ── Socket events ────────────────────────────────────────────────────────
@@ -158,6 +235,8 @@
   // ── End stream ───────────────────────────────────────────────────────────
   document.getElementById('btn-end-stream').addEventListener('click', async () => {
     if (!confirm('Are you sure you want to end your stream?')) return;
+    if (localStream) localStream.getTracks().forEach((t) => t.stop());
+    Object.values(peerConnections).forEach((pc) => pc.close());
     await fetch(`/api/streams/${streamId}`, { method: 'DELETE' });
     clearInterval(durationTimer);
     window.location.href = '/';
@@ -182,7 +261,6 @@
     socket.emit('chat:message', { streamId, username: streamer, message });
     input.value = '';
   }
-
   document.getElementById('chat-send').addEventListener('click', sendMessage);
   document.getElementById('chat-input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') sendMessage();
@@ -203,7 +281,6 @@
     c.scrollTop = c.scrollHeight;
   }
 
-  // ── Duration ─────────────────────────────────────────────────────────────
   function updateDuration() {
     const elapsed = Math.floor((Date.now() - startTime) / 1000);
     const m = Math.floor(elapsed / 60);
@@ -211,19 +288,13 @@
     document.getElementById('stat-duration').textContent = `${m}:${s}`;
   }
 
-  // ── Copy stream link ─────────────────────────────────────────────────────
   document.getElementById('stream-link').addEventListener('click', function () {
     this.select();
     navigator.clipboard.writeText(this.value).then(() => toast('Link copied!', 'success'));
   });
 
-  // ── Utils ────────────────────────────────────────────────────────────────
   function escHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
   function toast(msg, type = '') {
