@@ -16,6 +16,15 @@ const streams = {};
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// ─── PWA Icons ───────────────────────────────────────────────────────────────
+const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="80" fill="#000005"/>
+  <text x="256" y="330" font-size="290" text-anchor="middle" font-family="Georgia,serif" font-weight="900" fill="#00ff88">E</text>
+  <circle cx="385" cy="160" r="22" fill="#00ff88"/>
+</svg>`;
+app.get('/icon-192.png', (req, res) => { res.setHeader('Content-Type', 'image/svg+xml'); res.send(ICON_SVG); });
+app.get('/icon-512.png', (req, res) => { res.setHeader('Content-Type', 'image/svg+xml'); res.send(ICON_SVG); });
+
 // ─── REST API ────────────────────────────────────────────────────────────────
 
 // List all live streams
