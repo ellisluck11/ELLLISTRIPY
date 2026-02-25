@@ -169,7 +169,11 @@
     '#001a1a','#1a1a00','#0a0014','#140014','#001408',
   ];
   const board = document.getElementById('billboard');
-  for (let i = 0; i < 40; i++) {
+  /* Use fewer tiles on small/touch devices to keep animation smooth */
+  const isMobile = window.matchMedia('(max-width: 479px)').matches ||
+                   ('ontouchstart' in window);
+  const TILE_COUNT = isMobile ? 20 : 40;
+  for (let i = 0; i < TILE_COUNT; i++) {
     const t = document.createElement('div');
     t.className = 'tile';
     t.style.setProperty('--tile-color', TILE_COLORS[i % TILE_COLORS.length]);
