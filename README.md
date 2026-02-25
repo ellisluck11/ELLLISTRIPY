@@ -1,18 +1,8 @@
-# ELLLISTRIPY — Live Ecosystem
+# ELLisTripOnMe — Live Ecosystem
 
-A **live streaming base app** built with Node.js, Express, and Socket.IO.  
-Stream, chat, and watch — all in real time.
+A **cyberpunk live streaming ecosystem** — mobile-first app with 7 branches, real-time chat, AI music generation, shopping, community, wallet and more. Built with Node.js, Express, and Socket.IO.
 
----
-
-## Features
-
-- 🔴 **Go Live** — create a named stream with title & category
-- 🎬 **Watch Streams** — viewer page with live chat and real-time viewer count
-- 📡 **Broadcast Dashboard** — streamer control panel with live stats, chat, and stream-info updates
-- 💬 **Real-time Chat** — powered by Socket.IO, with message history for late joiners
-- 🔔 **Live Notifications** — toast alerts when streams start/end
-- 📱 **Responsive** — works on desktop and mobile
+> *"A vast, glowing cyber-maze floats in void-black space… deep emerald and electric cobalt… ELLisTripOnMe in electric cursive."*
 
 ---
 
@@ -23,44 +13,56 @@ npm install
 npm start
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
+Open the **ELLISTRIPONME mobile app** at → **[http://localhost:3000/app.html](http://localhost:3000/app.html)**
 
 ---
 
-## How It Works
+## 🌐 Universe — 7 Branches
+
+| Branch | URL | Description |
+|---|---|---|
+| 🌐 **ELLISTRIPONWE**   | `/community.html`  | Community feed, rooms, posts |
+| 🕰️ **ELLISTRIPONUS**   | `/past-lives.html` | Timeline, archived streams, memory capsules |
+| 🛒 **ELLISTRIPONSHOP** | `/shop.html`       | Drops, products, EC coin prices |
+| 📢 **ELLISTRIPONADS**  | `/ads.html`        | Ad campaigns, performance metrics |
+| 💳 **ELLISTRIPONPAY**  | `/pay.html`        | Profile, EC wallet, transactions |
+| 🎵 **ELLISTRIPONAI**   | `/ai.html`         | AI music generator, waveform visualizer |
+| 💻 **ELLISTRIPONTECH** | `/tech.html`       | Silicon Valley news, startups, jobs |
+
+---
+
+## 📡 Live Streaming (base layer)
 
 | Page | URL | Purpose |
 |---|---|---|
-| Home | `/` | Browse live streams, go live |
+| Stream Home | `/` or `/index.html` | Browse live streams, go live |
 | Watch | `/stream.html?id=<id>` | Watch a stream + live chat |
 | Broadcast | `/broadcast.html?id=<id>` | Streamer control panel |
 
-### API Endpoints
+---
+
+## 🎨 Visual Theme
+
+- **Palette**: Void-black `#000005` · Deep Emerald `#00ff88` · Electric Cobalt `#0055ff` · Magenta `#ff00cc` · Amber `#ffaa00`
+- **Typography**: Orbitron (headers) · Dancing Script (logo) · Rajdhani (body)
+- **Effects**: Neon glows, animated waveforms, perspective maze floor, billboard tile grid, CSS star field
+
+---
+
+## API
 
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/api/streams` | List all live streams |
 | `GET` | `/api/streams/:id` | Get stream details |
-| `POST` | `/api/streams` | Create / start a stream |
+| `POST` | `/api/streams` | Start a stream |
 | `DELETE` | `/api/streams/:id` | End a stream |
-
-### Socket.IO Events
-
-| Event | Direction | Description |
-|---|---|---|
-| `viewer:join` | client → server | Join a stream room |
-| `viewer:leave` | client → server | Leave a stream room |
-| `viewer:count` | server → client | Updated viewer count |
-| `chat:message` | both | Send / receive chat message |
-| `chat:history` | server → client | Recent chat history on join |
-| `stream:created` | server → client | New stream started |
-| `stream:ended` | server → client | Stream ended |
-| `stream:update` | both | Title / category updated |
 
 ---
 
 ## Stack
 
 - **Backend**: Node.js · Express · Socket.IO
-- **Frontend**: Vanilla HTML/CSS/JS (no framework dependencies)
+- **Frontend**: Vanilla HTML/CSS/JS · mobile-first · no framework dependencies
 - **Real-time**: WebSockets via Socket.IO
+- **Currency**: EC (ELLiStrip Coins)

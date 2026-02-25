@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#000005" />
+  <title>ELLISTRIPONADS — Advertising</title>
+  <link rel="stylesheet" href="/app.css" />
+  <style>
+    .metric-card {
+      background: var(--fog2);
+      border: 1px solid rgba(255,0,204,0.15);
+      border-radius: var(--r);
+      padding: 16px;
+      margin: 0 14px 10px;
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .metric-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+    }
+    .metric-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--magenta);
+      text-shadow: 0 0 10px var(--mg-glow);
+    }
+    .chart-bar-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 60px;
+      margin-top: 8px;
+    }
+    .chart-bar {
+      flex: 1;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(to top, var(--magenta), var(--cobalt));
+      opacity: 0.75;
+      transition: opacity 0.2s;
+    }
+    .chart-bar:hover { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<nav class="app-nav">
+  <a href="/app.html" class="app-nav__back">← Home</a>
+  <div class="app-nav__logo">ELLisTripOnMe</div>
+  <span class="badge badge--mg">ADS</span>
+</nav>
+
+<div class="page">
+
+  <div class="page-header">
+    <div class="page-header__eyebrow">ELLISTRIPONADS</div>
+    <h1 class="page-header__title">
+      <span style="background:linear-gradient(135deg,var(--magenta),var(--co-lt));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 8px var(--mg-glow));">Advertising</span>
+    </h1>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-box__val" style="color:var(--magenta);text-shadow:0 0 10px var(--mg-glow)">2.4M</span>
+      <div class="stat-box__label">Impressions</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box__val" style="color:var(--magenta);text-shadow:0 0 10px var(--mg-glow)">8.7%</span>
+      <div class="stat-box__label">Click Rate</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box__val" style="color:var(--magenta);text-shadow:0 0 10px var(--mg-glow)">$0.04</span>
+      <div class="stat-box__label">Cost / View</div>
+    </div>
+  </div>
+
+  <!-- Performance chart -->
+  <div class="metric-card">
+    <div class="metric-row">
+      <span class="metric-label">7-DAY PERFORMANCE</span>
+      <span class="metric-value">↑ 32%</span>
+    </div>
+    <div class="chart-bar-row">
+      <div class="chart-bar" style="height:30%"></div>
+      <div class="chart-bar" style="height:45%"></div>
+      <div class="chart-bar" style="height:60%"></div>
+      <div class="chart-bar" style="height:40%"></div>
+      <div class="chart-bar" style="height:75%"></div>
+      <div class="chart-bar" style="height:85%"></div>
+      <div class="chart-bar" style="height:100%"></div>
+    </div>
+  </div>
+
+  <!-- Create Campaign -->
+  <div class="section">
+    <div class="section__header">
+      <span class="section__title">📢 Create Campaign</span>
+    </div>
+  </div>
+
+  <div class="cyber-card">
+    <div class="cyber-card__title" style="color:var(--magenta)">New Campaign</div>
+    <div class="form-group">
+      <label class="label">Campaign Name</label>
+      <input class="input" placeholder="e.g. Cyber Ivy Launch" />
+    </div>
+    <div class="form-group">
+      <label class="label">Audience</label>
+      <select class="input" style="background:rgba(255,0,204,0.04)">
+        <option>All Streamers</option>
+        <option>Gamers</option>
+        <option>Music Lovers</option>
+        <option>Tech Crowd</option>
+        <option>Community Leaders</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="label">Budget (EC coins)</label>
+      <input class="input" type="number" placeholder="500" />
+    </div>
+    <div class="form-group">
+      <label class="label">Ad Format</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div class="chip active">Stream Banner</div>
+        <div class="chip">Chat Sponsor</div>
+        <div class="chip">Pre-Roll</div>
+        <div class="chip">Overlay</div>
+      </div>
+    </div>
+    <div class="mt-md">
+      <button class="btn btn--mg btn--full">🚀 Launch Campaign</button>
+    </div>
+  </div>
+
+  <!-- Active Campaigns -->
+  <div class="section">
+    <div class="section__header">
+      <span class="section__title">⚡ Active Campaigns</span>
+      <span class="section__link">All →</span>
+    </div>
+  </div>
+
+  <div class="ad-campaign">
+    <div class="ad-campaign__icon">🧥</div>
+    <div class="ad-campaign__info">
+      <div class="ad-campaign__name">Neon Ivy Drop</div>
+      <div class="ad-campaign__meta">Stream Banner · Gamers</div>
+      <div class="progress-bar"><div class="progress-bar__fill" style="width:72%"></div></div>
+    </div>
+    <div class="ad-campaign__stat">72%<span>reach</span></div>
+  </div>
+
+  <div class="ad-campaign">
+    <div class="ad-campaign__icon">🎵</div>
+    <div class="ad-campaign__info">
+      <div class="ad-campaign__name">AI Beats Launch</div>
+      <div class="ad-campaign__meta">Pre-Roll · Music Lovers</div>
+      <div class="progress-bar"><div class="progress-bar__fill" style="width:45%"></div></div>
+    </div>
+    <div class="ad-campaign__stat">45%<span>reach</span></div>
+  </div>
+
+  <div class="ad-campaign">
+    <div class="ad-campaign__icon">💻</div>
+    <div class="ad-campaign__info">
+      <div class="ad-campaign__name">Tech Summit Promo</div>
+      <div class="ad-campaign__meta">Chat Sponsor · Tech Crowd</div>
+      <div class="progress-bar"><div class="progress-bar__fill" style="width:91%"></div></div>
+    </div>
+    <div class="ad-campaign__stat">91%<span>reach</span></div>
+  </div>
+
+  <div class="spacer"></div>
+</div>
+
+<nav class="bottom-nav">
+  <a href="/app.html" class="bottom-nav__item">
+    <span class="icon">🏠</span><span>Home</span>
+  </a>
+  <a href="/index.html" class="bottom-nav__item">
+    <span class="icon">📡</span><span>Live</span>
+  </a>
+  <a href="/community.html" class="bottom-nav__item">
+    <span class="icon">🌐</span><span>We</span>
+  </a>
+  <a href="/ai.html" class="bottom-nav__item">
+    <span class="icon">🎵</span><span>AI</span>
+  </a>
+  <a href="/pay.html" class="bottom-nav__item">
+    <span class="icon">👤</span><span>Profile</span>
+  </a>
+</nav>
+
+<div id="toast-container"></div>
+
+<script>
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      chip.classList.toggle('active');
+    });
+  });
+
+  document.querySelector('.btn--mg').addEventListener('click', () => {
+    const name = document.querySelector('input[placeholder="e.g. Cyber Ivy Launch"]').value.trim();
+    if (!name) {
+      const t = document.createElement('div');
+      t.className = 'toast error';
+      t.textContent = 'Enter a campaign name.';
+      document.getElementById('toast-container').appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+      return;
+    }
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = `Campaign "${name}" launched!`;
+    document.getElementById('toast-container').appendChild(t);
+    setTimeout(() => t.remove(), 3000);
+  });
+</script>
+</body>
+</html>
